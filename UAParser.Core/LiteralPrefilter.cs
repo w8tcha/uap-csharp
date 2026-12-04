@@ -436,11 +436,8 @@ internal sealed class LiteralPrefilter
         }
 
         // number the root and its children first, then all other states depth-first
-        List<int> order =
-        [
-            with(stateCount), 0,
-            .. childTarget[childStart[0]..childStart[1]]
-        ];
+        var order = new List<int>(stateCount) { 0 };
+        order.AddRange(childTarget[childStart[0]..childStart[1]]);
         var denseCount = order.Count;
 
         var stack = new Stack<int>();
