@@ -153,14 +153,17 @@ internal sealed class LiteralPrefilter
         this._classCount = this.BuildCharClasses(needles);
         (this._denseCount, this._dense, this._sparse, this._edges, this._needleAt, this._outputLink) =
             this.BuildAutomaton(needles);
+        return;
 
         int NeedleId(string needle)
         {
-            if (!needleIds.TryGetValue(needle, out var id))
+            if (needleIds.TryGetValue(needle, out var id))
             {
-                id = needleIds.Count;
-                needleIds.Add(needle, id);
+                return id;
             }
+
+            id = needleIds.Count;
+            needleIds.Add(needle, id);
 
             return id;
         }
@@ -312,11 +315,13 @@ internal sealed class LiteralPrefilter
             var found = false;
             foreach (var needle in alternatives)
             {
-                if (IsSet(foundNeedles, needle))
+                if (!IsSet(foundNeedles, needle))
                 {
-                    found = true;
-                    break;
+                    continue;
                 }
+
+                found = true;
+                break;
             }
 
             if (!found)
@@ -431,8 +436,11 @@ internal sealed class LiteralPrefilter
         }
 
         // number the root and its children first, then all other states depth-first
-        var order = new List<int>(stateCount) { 0 };
-        order.AddRange(childTarget[childStart[0]..childStart[1]]);
+        List<int> order =
+        [
+            with(stateCount), 0,
+            .. childTarget[childStart[0]..childStart[1]]
+        ];
         var denseCount = order.Count;
 
         var stack = new Stack<int>();

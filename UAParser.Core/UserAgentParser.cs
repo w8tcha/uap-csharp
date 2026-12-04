@@ -14,6 +14,8 @@
 // limitations under the License.
 //
 
+using System.Threading;
+
 namespace UAParser;
 
 using System;
@@ -38,7 +40,7 @@ public sealed class UserAgentParser : IUserAgentParser
 
     private const string UserAgent = "User-Agent";
 
-    private static readonly object CompiledParserLock = new object();
+    private static readonly Lock CompiledParserLock = new();
 
     // Building the compiled-regex parser is expensive (regex compilation for hundreds of
     // patterns), so it is built once per process and reused across requests instead of on

@@ -14,11 +14,12 @@
 // limitations under the License.
 //
 
+using System.Threading;
+
 namespace UAParser;
 
 using System;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -40,7 +41,7 @@ public sealed class Parser
     /// </summary>
     public const string Other = "Other";
 
-    private static readonly object DefaultParserLock = new object();
+    private static readonly Lock DefaultParserLock = new();
     private static Parser _defaultParser;
     private static Task<Parser> _defaultParserTask;
 

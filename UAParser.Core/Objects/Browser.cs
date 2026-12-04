@@ -57,9 +57,7 @@ public sealed class Browser
     /// </summary>
     /// <value>The version.</value>
     // formatted on first use, as most callers never read it
-    public string Version => this._version ??= VersionString.Format(this.Major, this.Minor, this.Patch);
-
-    private string _version;
+    public string Version => field ??= VersionString.Format(this.Major, this.Minor, this.Patch);
 
     /// <summary>
     /// The user agent as a readable string

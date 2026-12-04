@@ -418,9 +418,9 @@ public class ParserBehaviorTests
     {
         return new Selectors
                    {
-                       user_agent_parsers = new List<UserAgentSelector>(),
-                       os_parsers = new List<OSSelector>(),
-                       device_parsers = new List<DeviceSelector>()
+                       user_agent_parsers = [],
+                       os_parsers = [],
+                       device_parsers = []
                    };
     }
 

@@ -626,15 +626,15 @@ internal static class RequiredLiterals
     /// </summary>
     private sealed class Info(HashSet<string> exact, List<string[]> requirements)
     {
-        private List<string[]> _requirements = requirements;
-
         public static Info None => new(null, []);
 
         public HashSet<string> Exact { get; } = exact;
 
         // only built when needed, as most exact parts are merged into larger ones
-        public List<string[]> Requirements =>
-            this._requirements ??= this.Exact.Contains(string.Empty) ? [] : [[.. this.Exact]];
+        public List<string[]> Requirements
+        {
+            get => field ??= this.Exact.Contains(string.Empty) ? [] : [[.. this.Exact]];
+        } = requirements;
 
         public static Info ForExact(HashSet<string> exact) => new(exact, null);
     }
